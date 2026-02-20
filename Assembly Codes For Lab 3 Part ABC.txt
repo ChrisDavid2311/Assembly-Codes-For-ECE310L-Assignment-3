@@ -1,0 +1,92 @@
+
+
+
+    ;PRACTICE A
+	;--------------
+	ORG 0X00
+ 	MOVLW 0X00
+	MOVFF WREG, STATUS
+	MOVLW 0X88       			 ;Adding 0x88 + 0x88
+	ADDLW 0X88
+	NOP
+	SLEEP
+    ORG 0X00
+	MOVLW 0X00
+	MOVFF WREG, STATUS
+	MOVLW 0X88       			 ;Subtracting 0x88 - 0x01
+	SUBLW 0X1
+	NOP
+	SLEEP
+
+
+	;PRACTICE B
+	;--------------
+	ORG 0x00
+	MOVLW 0X00
+	MOVFF WREG, STATUS
+	MOVLW 0X88           		;Adding 0x88 + 0x88
+	ADDLW 0X88
+	MOVFF WREG,  0x30    		;Moving WREG Values To 0x30H
+	MOVFF STATUS, 0x20  		;Moving STATUS Values To 0x20H
+	MOVLW 0X00
+	MOVFF WREG, STATUS
+	MOVLW 0X7F          		;Adding 0x7F + 0x88
+	ADDLW 0X7F
+	MOVFF WREG,  0x31    		;Moving WREG Values To 0x31H
+	MOVFF STATUS, 0x21   		;Moving STATUS Values To 0x21H
+	MOVLW 0X00
+	MOVFF WREG, STATUS
+	MOVLW 0X50           		;Adding 0xF0 + 0xF0
+	ADDLW 0XF0
+	MOVFF WREG,  0x32   		;Moving WREG Values To 0x32H
+	MOVFF STATUS, 0x22   		;Moving STATUS Values To 0x22H
+	MOVLW 0X00
+	MOVFF WREG, STATUS
+	MOVLW 0XF0          		;Subtracting 0xF0 - 0x50
+	SUBLW 0X50
+	MOVFF WREG,  0x33   		;Moving WREG Values To 0x33H
+	MOVFF STATUS, 0x23  		;Moving STATUS Values To 0x23H
+	MOVLW 0X00
+	MOVFF WREG, STATUS
+	MOVLW 0X50          		;Subtracting 0x50 - 0xF0   
+	SUBLW 0XF0
+	MOVFF WREG,  0x34   		;Moving WREG Values To 0x34H
+	MOVFF STATUS, 0x24  		;Moving STATUS Values To 0x24H
+	MOVLW 0X00
+	MOVFF WREG, STATUS
+	MOVLW 0X1          			;Subtracting 0x1 - 0xFF
+	SUBLW 0XFF
+	MOVFF WREG,  0x35  			;Moving WREG Values To 0x35H
+	MOVFF STATUS, 0x25 			;Moving STATUS Values To 0x25H
+	NOP
+	SLEEP
+
+
+	;PRACTICE C
+	;--------------
+	
+ 	REG1 EQU 0X1
+	MOVLW 0X60
+	ADDLW 0X2					; Add (WREG 0x60 & L 0x2) Keep Results In WREG Default (Output 0x62)
+	ADDWF 0X1, 1 				; Add (WREG 0x60 & L 0x2) Keep Results In Register Address 0x1 In GPR (Output 0x62)
+	MOVLW 0x5
+	ADDWF 0x1, 0 				; Keep Results In WREG
+	MOVFF 0x1, 0x2				
+	INCF 0x1, F					; Increment The Output Value Stored At File Location (In GPR)0x1 (62) By 1, So 0x1 Becomes 63
+	DECF 0x2, F					; Decrement The Output Value Stored At File Location (In GPR)0x2 (62) By 1, So 0x2 Becomes 61
+	MOVLW 0xFF					; Move Literal Value 0xFF To WREG
+	MOVWF 0x4					; Move WREG Value (0xFF) To File Location 0x4
+	CLRF 0x4					; It Clears File Select Regiter Higher 8 Bits To 0x0 (Address Is 0x4)
+	SETF 0x3					; It Enables File Select Regiter Lower 8 Bits To 0xFF (Address Is 0x3)
+	MOVLW 0x1
+	MOVWF 0x5
+	NEGF 0x5 					; Perform Two's Complement Of Value Present At Address 0x5 (Which Is 0x1) The Output Is 0xFF.
+	MOVLW 0x1
+	MOVWF 0x6
+	SWAPF 0x6, 1    			; This Function Swaps The Nibbles (4bits) Of Lower & Upper Bits (So The Output At Address 0x6 Goes From 0x01 to 0x10)
+	MOVLW 0x1
+	MOVWF 0x7
+	COMF 0x7, 1 				; Perform One's Complement Of Value Present At Address 0x7 (Which Is 0x1) The Output Is 0xFE.
+	NOP
+	SLEEP
+	
